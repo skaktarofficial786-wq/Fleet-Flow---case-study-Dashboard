@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FleetFlow – Logistics & Fleet Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efeefb;--card:#fff;--ink:#14123a;--mute:#64618f;--line:#dcdaf3;--ultra:#2d2be0;--coral:#ff5a4e;--mint:#12b894;--butter:#ffd84d;--tile:#e4e2fa;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0e2a;--card:#1a1844;--ink:#efeefd;--mute:#a4a1d6;--line:#2e2b66;--tile:#24215a;--ultra:#5b59ff}}
+:root[data-theme="dark"]{--bg:#0f0e2a;--card:#1a1844;--ink:#efeefd;--mute:#a4a1d6;--line:#2e2b66;--tile:#24215a;--ultra:#5b59ff}
+*{box-sizing:border-box}html{scroll-padding-top:80px;scroll-behavior:smooth;height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.d{font-family:Unbounded,'DM Sans',sans-serif;letter-spacing:-.03em;margin:0;font-weight:700}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:30;display:flex;justify-content:center;pointer-events:none}
+nav div{pointer-events:auto;display:flex;gap:2px;background:var(--ink);padding:5px;border-radius:99px;overflow-x:auto;max-width:94vw;box-shadow:0 8px 30px #14123a55}
+nav a{color:var(--bg);text-decoration:none;font-size:13px;font-weight:500;padding:7px 14px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--ultra);color:#fff;outline:none}
+.hero{background:#2d2be0;color:#fff;margin-top:-52px;padding:92px 0 40px;border-radius:0;overflow:hidden;border-bottom:8px solid var(--butter)}
+.hero h1{font-size:clamp(28px,5.2vw,58px);line-height:1.04;max-width:18ch;font-weight:800}
+.hero p{max-width:58ch;color:#d5d4ff;margin:16px 0 0}
+.map{margin-top:26px;background:#1d1bb3;border-radius:6px;padding:10px;position:relative}
+.map svg{display:block;width:100%;height:auto}
+.lg{display:flex;flex-wrap:wrap;gap:8px;padding:6px 8px 4px}
+.chip{border:1.5px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:5px 13px;font:500 13px 'DM Sans',sans-serif;cursor:pointer;display:flex;gap:7px;align-items:center}
+.chip[aria-pressed="true"]{background:#fff;color:#14123a}.chip:focus-visible{outline:2px solid var(--butter)}
+.chip s{width:10px;height:10px;border-radius:50%}
+.cap{font-size:12px;color:#b9b8f5;padding:2px 10px 6px}
+section{margin:64px 0}
+.sh{display:flex;gap:18px;justify-content:space-between;align-items:end;flex-wrap:wrap;margin-bottom:20px}
+.sh h2{font-size:clamp(22px,3.4vw,34px);max-width:20ch}.sh p{margin:0;color:var(--mute);max-width:46ch;font-size:15px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.t{border-radius:6px;padding:22px;background:var(--card);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);min-width:0}
+.t h3{font-size:15px;margin-bottom:3px}.t .s{font-size:13px;color:var(--mute);margin-bottom:14px}
+.t.u{background:#2d2be0;color:#fff;border:2px solid var(--ink)}.t.u .s{color:#c9c8ff}
+.t.b{background:var(--butter);color:#14123a;border:2px solid var(--ink);border-radius:6px 6px 6px 40px}.t.b .s{color:#4a4310}
+.t.m{background:var(--mint);color:#06281f;border:2px solid var(--ink);border-radius:40px 6px 6px 6px}.t.m .s{color:#0b4a3a}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:860px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.big{font:800 clamp(40px,6vw,64px)/1 Unbounded,sans-serif;letter-spacing:-.05em}
+.seg{display:flex;height:34px;border-radius:3px;overflow:hidden;gap:3px;margin:14px 0}
+.seg b{display:block;height:100%}
+.row{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}.row span{display:flex;gap:6px;align-items:center}.row s{width:10px;height:10px;border-radius:3px}
+.fn div{height:34px;border-radius:8px;margin:5px 0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px;font-weight:500;color:#fff;background:var(--ultra)}
+.blocks{display:flex;flex-wrap:wrap;gap:6px}.blocks div{border-radius:4px;padding:12px;min-height:84px;font-size:13px;font-weight:500;display:flex;flex-direction:column;justify-content:space-between;color:#14123a}
+.blocks b{font:800 26px Unbounded,sans-serif}
+.tabs{display:inline-flex;gap:4px;margin-bottom:12px}.tabs button{border:1.5px solid var(--line);background:none;color:var(--ink);padding:5px 12px;border-radius:99px;font:500 13px 'DM Sans',sans-serif;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tabs button:focus-visible{outline:2px solid var(--ultra)}
+.lb{display:grid;grid-template-columns:24px 1fr 90px 46px;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.lb i{height:10px;border-radius:5px;background:var(--tile);overflow:hidden;display:block}.lb i b{display:block;height:100%;border-radius:5px;transition:width .6s}
+.rk{font:700 13px Unbounded,sans-serif;color:var(--mute)}
+svg text{font-family:'DM Sans',sans-serif}
+.lanes{position:relative;overflow-x:auto;padding-bottom:6px}
+.grid6{position:relative;display:grid;grid-template-columns:96px repeat(11,minmax(86px,1fr));grid-template-rows:repeat(6,64px);min-width:1080px}
+.ln{grid-column:1/-1;border-top:1px dashed var(--line)}.lbl{font-size:12px;color:var(--mute);font-weight:700;align-self:center}
+.st{position:relative;z-index:2;align-self:center;justify-self:center;width:calc(100% - 10px);min-height:46px;border:0;border-radius:4px;background:var(--ultra);color:#fff;font:500 12px/1.2 'DM Sans',sans-serif;padding:6px 8px;cursor:pointer;text-align:left}
+.st[aria-pressed="true"]{background:var(--coral);box-shadow:0 0 0 3px var(--butter)}.st:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.st i{font:700 11px Unbounded,sans-serif;opacity:.7;display:block;font-style:normal}
+#wires{position:absolute;inset:0;pointer-events:none;z-index:1}
+.info{margin-top:12px;border-radius:6px;background:var(--tile);padding:14px 18px;font-size:15px}
+.heat{display:grid;grid-template-columns:62px repeat(3,1fr);gap:5px;font-size:12px;font-weight:700}
+.heat div{border-radius:10px;padding:9px;min-height:62px;color:#14123a}.heat .h{background:none;color:var(--mute);min-height:0;padding:3px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.tl div{padding:26px 10px 0 0;position:relative;font-size:14px}
+.tl div:before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--line)}
+.tl div:after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--bg)}
+.tl b{font-family:Unbounded,sans-serif;font-size:13px;display:block}
+@media(max-width:700px){.tl{grid-template-columns:1fr}.tl div{padding:0 0 22px 34px}.tl div:before{left:9px;top:0;bottom:0;width:4px;height:auto;right:auto}.tl div:after{top:2px}}
+.er{background:#fff;border-radius:16px;overflow-x:auto;padding:10px}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.stack span{padding:7px 14px;border-radius:99px;background:var(--tile);font-size:13px;font-weight:500}
+footer{background:var(--ink);color:var(--bg);border-radius:0;padding:34px 0;font-size:14px;margin-top:70px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+body.pres .sl{display:none}body.pres .sl.on{display:block}body.pres.h0 main{display:none}body.pres main{margin-top:0;padding-top:64px}body.pres section{margin:24px 0}
+.flowrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.flowrow .st{width:100%;min-height:96px;padding:12px;background:var(--card);color:var(--ink);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--o);font:700 14px/1.25 'DM Sans',sans-serif;align-self:stretch}
+.flowrow .st i{color:var(--ultra);opacity:1;margin-bottom:4px}.flowrow .st em{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--mute);margin-top:8px}
+.flowrow .st[aria-pressed="true"]{background:var(--butter);color:#14123a;box-shadow:5px 5px 0 var(--ink)}.flowrow .st[aria-pressed="true"] em,.flowrow .st[aria-pressed="true"] i{color:#14123a}
+.rl{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:8px;align-items:center;margin:9px 0;text-align:center}.rl b{border:2px solid var(--ink);border-radius:4px;padding:8px;background:var(--tile);font-size:14px}.rl span{font-size:13px;color:var(--mute)}.rl small{display:block}
+#pc{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:40;gap:6px;align-items:center;background:var(--ink);color:var(--bg);padding:6px;border:2px solid var(--butter)}body.pres #pc{display:flex}
+#pc button{background:var(--butter);color:#14123a;border:0;font:700 14px 'DM Sans',sans-serif;padding:8px 14px;cursor:pointer}#pc button:focus-visible{outline:2px solid var(--ultra)}#pc span{padding:0 10px;font-size:14px}
+</style></head><body>
+<nav><div><a href="#live">Live map</a><a href="#board">Dashboard</a><a href="#flow">Workflow</a><a href="#data">Data model</a><a href="#risk">Risk and plan</a><a href="#" id="pm" style="background:var(--butter);color:#14123a">Present</a></div></nav>
+<header class="hero"><div class="w">
+<h1>Every truck, every trip, one control tower</h1>
+<p>FleetFlow is a Business Analyst case study: a Transport Management System for a manufacturer with 50 transporters and about 500 vehicles, replacing Excel, WhatsApp and scattered tracking tools.</p>
+<div class="map" id="live"><div class="lg" id="lg"></div><svg id="svg" viewBox="0 0 800 420" role="img" aria-label="Illustrative network of hubs with moving trucks coloured by tracking status"></svg><div class="cap">Illustrative network and 12 sample vehicles. Select a status to focus.</div></div>
+</div></header>
+<main class="w">
+<section id="board"><div class="sh"><h2>Operations board</h2><p>Mock-up of the Business Head view. All figures are sample data from the case study unless noted.</p></div>
+<div class="bento">
+<div class="t u c4"><h3>Tracking coverage</h3><div class="s">425 of 500 vehicles live</div><div class="big">85%</div><div class="seg"><b style="width:85%;background:var(--mint)"></b><b style="width:15%;background:var(--butter)"></b></div><div class="row"><span><s style="background:var(--mint)"></s>Live 425</span><span><s style="background:var(--butter)"></s>Pending 75</span></div></div>
+<div class="t c4"><h3>1,200 trips</h3><div class="s">By status</div><div class="seg"><b style="width:79%;background:var(--mint)"></b><b style="width:15%;background:var(--ultra)"></b><b style="width:6%;background:var(--coral)"></b></div><div class="row"><span><s style="background:var(--mint)"></s>Completed 950</span><span><s style="background:var(--ultra)"></s>Active 180</span><span><s style="background:var(--coral)"></s>Delayed 70</span></div></div>
+<div class="t b c4"><h3>Closure pending</h3><div class="s">200 unloaded, 170 closed</div><div class="big">15%</div><p style="margin:10px 0 0;font-size:14px">30 trips are unloaded but still open. Look at POD collection first.</p></div>
+<div class="t c7"><h3>Trip lifecycle funnel</h3><div class="s">Where trips drop out (illustrative)</div><div class="fn" id="fn"></div></div>
+<div class="t c5"><h3>On-time delivery</h3><div class="s">Monthly %, target 95%</div><div id="line"></div></div>
+<div class="t c7"><h3>Why 35 vehicles are not tracking</h3><div class="s">Consent is the largest cause, not the only one (BR-118 keeps them separate)</div><div class="blocks" id="rc"></div></div>
+<div class="t m c5"><h3>Transporter ranking</h3><div class="s">Pick a measure</div><div class="tabs" id="tabs"><button aria-pressed="true" data-k="1">On-time</button><button aria-pressed="false" data-k="2">Tracking</button><button aria-pressed="false" data-k="3">Documents</button></div><div id="lb"></div></div><div class="t c6"><h3>Freight variance</h3><div class="s">Invoice above (+) or below (−) agreed freight, sample %</div><div id="fv"></div></div><div class="t c6"><h3>Weekly trips</h3><div class="s">Delayed trips on top, sample 12 weeks</div><div id="wk"></div></div>
+</div></section>
+
+<section id="flow"><div class="sh"><h2>To-Be workflow by owner</h2><p>Select a step to see the business rule that guards it.</p></div>
+<div class="t"><div class="flowrow" id="g6"></div><div class="info" id="info">Select any numbered step.</div></div></section>
+
+<section id="data"><div class="sh"><h2>Architecture and data model</h2><p>Where data enters the system and how the core entities connect.</p></div>
+<div class="t"><div class="stack"><span>Web app and driver app</span><span>Role-based services</span><span>GPS provider feeds</span><span>Database and document store</span><span>Audit log</span><span>Power BI</span></div>
+<div id="er" style="margin-top:6px"></div></div></section>
+
+<section id="risk"><div class="sh"><h2>Risk and delivery plan</h2><p>Missing POD is the one critical risk. Five one-week sprints deliver the build.</p></div>
+<div class="bento"><div class="t c5"><div class="heat" id="heat"></div></div>
+<div class="t u c7"><h3>Targets against baselines</h3><div class="s">Illustrative, to be re-measured after launch</div><div id="goals"></div></div>
+<div class="t c12"><div class="tl"><div><b>Sprint 1</b>Transporters and vehicles</div><div><b>Sprint 2</b>Drivers and trips</div><div><b>Sprint 3</b>GPS and consent</div><div><b>Sprint 4</b>Delivery, closure, freight</div><div><b>Sprint 5</b>Reporting, testing, UAT</div></div></div></div></section>
+</main>
+<footer><div class="w"><b>Prepared by SK Aktar Ali, Business Analyst.</b> FleetFlow is a simulated case study. Do not present these figures as real results.</div></footer>
+<script>
+var $=function(i){return document.getElementById(i)},NS="http://www.w3.org/2000/svg";
+var H=[["Delhi",330,80],["Jaipur",250,140],["Lucknow",450,110],["Kolkata",640,190],["Ahmedabad",170,220],["Nagpur",400,240],["Mumbai",190,320],["Hyderabad",380,330],["Chennai",480,385],["Bengaluru",330,390]];
+var R=[[0,1],[0,2],[2,3],[1,4],[4,6],[0,5],[5,7],[5,3],[6,7],[7,9],[9,8],[7,8],[2,5]];
+var S={live:["#12e0b0","Tracking live"],consent:["#ffd84d","Consent pending"],fault:["#ff5a4e","GPS or network fault"]};
+var V=[["live",0],["live",1],["live",2],["live",3],["live",4],["live",5],["live",6],["live",7],["live",8],["consent",9],["consent",10],["fault",11]];
+var sv=$("svg"),sel=null,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+var paths=[];R.forEach(function(r,i){var a=H[r[0]],b=H[r[1]],mx=(a[1]+b[1])/2+(i%2?18:-18),my=(a[2]+b[2])/2+(i%3?-22:22);
+paths.push(el("path",{id:"p"+i,d:"M"+a[1]+" "+a[2]+"Q"+mx+" "+my+" "+b[1]+" "+b[2],fill:"none",stroke:"#6f6dff","stroke-width":2,"stroke-dasharray":"2 7","stroke-linecap":"round"}))});
+H.forEach(function(h){el("circle",{cx:h[1],cy:h[2],r:9,fill:"#fff"});el("circle",{cx:h[1],cy:h[2],r:4,fill:"#2d2be0"});var t=el("text",{x:h[1]+14,y:h[2]+4,fill:"#fff","font-size":12,"font-weight":500});t.textContent=h[0]});
+var T=V.map(function(v,i){var g=el("g",{"data-s":v[0],style:"transition:opacity .3s"});var c=el("circle",{r:7,fill:S[v[0]][0],stroke:"#14123a","stroke-width":2},g);el("title",{},g).textContent="Vehicle "+(i+1)+": "+S[v[0]][1];
+if(reduce){var p=paths[v[1]],pt=p.getPointAtLength(p.getTotalLength()*(.2+.06*i));g.setAttribute("transform","translate("+pt.x+" "+pt.y+")")}
+else{var m=el("animateMotion",{dur:(9+i%5*2)+"s",repeatCount:"indefinite",begin:"-"+(i*1.7)+"s",keyPoints:i%2?"1;0":"0;1",keyTimes:"0;1",calcMode:"linear"},g);var mp=document.createElementNS(NS,"mpath");mp.setAttributeNS("http://www.w3.org/1999/xlink","href","#p"+v[1]);mp.setAttribute("href","#p"+v[1]);m.appendChild(mp)}return g});
+[].forEach.call(sv.querySelectorAll("text"),function(t){t.setAttribute("stroke","#1d1bb3");t.setAttribute("stroke-width",4);t.setAttribute("paint-order","stroke");sv.appendChild(t)});var lg=$("lg");Object.keys(S).forEach(function(k){var n=V.filter(function(v){return v[0]==k}).length,b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed","false");b.innerHTML='<s style="background:'+S[k][0]+'"></s>'+S[k][1]+" ("+n+")";b.onclick=function(){sel=sel==k?null:k;[].forEach.call(lg.children,function(x){x.setAttribute("aria-pressed","false")});if(sel)b.setAttribute("aria-pressed","true");T.forEach(function(g){g.style.opacity=!sel||g.dataset.s==sel?1:.12})};lg.appendChild(b)});
+var fn=[["Requests",1200],["Transporter assigned",1180],["Tracking active",1020],["Delivered",950],["POD uploaded",905],["Trip closed",860]];
+$("fn").innerHTML=fn.map(function(f,i){return '<div style="width:'+(f[1]/12)+'%;min-width:150px;opacity:'+(1-i*.1)+'"><span>'+f[0]+'</span><b>'+f[1]+'</b></div>'}).join("");
+var m=["Jul","Aug","Sep","Oct","Nov","Dec"],v=[78,80,82,86,89,91],W=380,Hh=190,px=function(i){return 34+i*(W-54)/5},py=function(y){return 160-(y-70)*4.6};
+$("line").innerHTML='<svg viewBox="0 0 '+W+' '+Hh+'" width="100%" role="img" aria-label="On-time delivery rising from 78 to 91 percent"><defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2be0" stop-opacity=".35"/><stop offset="1" stop-color="#2d2be0" stop-opacity="0"/></linearGradient></defs><line x1="34" x2="'+(W-20)+'" y1="'+py(95)+'" y2="'+py(95)+'" stroke="#ff5a4e" stroke-dasharray="5 4"/><text x="'+(W-78)+'" y="'+(py(95)-5)+'" font-size="11" fill="var(--mute)">Target 95%</text><polygon fill="url(#gr)" points="'+px(0)+',160 '+v.map(function(y,i){return px(i)+","+py(y)}).join(" ")+' '+px(5)+',160"/><polyline fill="none" stroke="#2d2be0" stroke-width="3" stroke-linejoin="round" points="'+v.map(function(y,i){return px(i)+","+py(y)}).join(" ")+'"/>'+v.map(function(y,i){return '<circle cx="'+px(i)+'" cy="'+py(y)+'" r="4.5" fill="var(--card)" stroke="#2d2be0" stroke-width="2.5"/><text x="'+(px(i)-8)+'" y="'+(py(y)-10)+'" font-size="11" fill="var(--ink)">'+y+'</text><text x="'+(px(i)-9)+'" y="182" font-size="11" fill="var(--mute)">'+m[i]+'</text>'}).join("")+'</svg>';
+var rc=[["Consent pending",15,"#ffd84d"],["GPS device issue",8,"#ff8a80"],["App not activated",6,"#b9b7ff"],["Wrong vehicle data",4,"#9ee6d2"],["Network issue",2,"#e4e2fa"]];
+$("rc").innerHTML=rc.map(function(r){return '<div style="flex:'+r[1]+' 1 '+(r[1]*14)+'px;background:'+r[2]+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("");
+var TP=[["Alpha Freight",94,92,98],["Bharat Carriers",88,81,90],["Citi Logistics",91,95,86],["Delta Roadways",79,70,82],["Eagle Transport",85,88,94]];
+function lb(i){$("lb").innerHTML=TP.slice().sort(function(a,b){return b[i]-a[i]}).map(function(x,n){return '<div class="lb"><span class="rk">'+(n+1)+'</span><span>'+x[0]+'</span><i><b style="width:'+x[i]+'%;background:#06281f"></b></i><b>'+x[i]+'%</b></div>'}).join("")}lb(1);
+[].forEach.call($("tabs").children,function(b){b.onclick=function(){[].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");lb(+b.dataset.k)}});
+var L=["Manufacturer","Logistics","Transporter","Driver","Warehouse","Finance"];
+var ST=[[0,"Raise request","The factory states what must move, from where to where."],[1,"Assign transporter","BR-101: only active transporters can be assigned to new trips."],[2,"Submit vehicle and driver","BR-105 and BR-107: vehicle number is unique and linked to an active transporter."],[1,"Validate and create trip","BR-109 to BR-111: unique Trip ID, origin and destination, eligible vehicle."],[3,"Receive trip and give consent","BR-116: tracking must not start without the required consent. BR-119: withdrawal is respected."],[1,"Monitor live GPS","BR-117 and BR-118: last GPS update is stored; GPS failure and pending consent are separate statuses."],[4,"Confirm unloading","BR-112: trip closure requires unloading confirmation."],[4,"Upload POD","BR-113: mandatory POD must exist before closure."],[1,"Close trip","BR-114: reopening a closed trip needs authorization and an audit record."],[5,"Compare invoice","Invoice is compared with the agreed freight; variance is highlighted."],[5,"Approve payment","Additional charges need approval before payment status changes."]];
+var g=$("g6"),h="";
+g.insertAdjacentHTML("beforeend",h);
+ST.forEach(function(s,i){var b=document.createElement("button");b.className="st";b.setAttribute("aria-pressed","false");b.style.cssText="--o:"+["#2d2be0","#12b894","#ff5a4e","#ffd84d","#b9b7ff","#06281f"][s[0]];b.innerHTML="<i>"+(i+1)+"</i>"+s[1]+"<em>"+L[s[0]]+"</em>";b.onclick=function(){[].forEach.call(g.querySelectorAll(".st"),function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");$("info").innerHTML="<b>Step "+(i+1)+": "+s[1]+".</b> "+s[2]};g.appendChild(b)});
+function wires(){return;var w=$("wires"),bs=g.querySelectorAll(".st"),gr=g.getBoundingClientRect(),d="";w.setAttribute("width",g.scrollWidth);w.setAttribute("height",g.scrollHeight);
+for(var i=0;i<bs.length-1;i++){var a=bs[i].getBoundingClientRect(),b=bs[i+1].getBoundingClientRect(),x1=a.right-gr.left,y1=a.top+a.height/2-gr.top,x2=b.left-gr.left,y2=b.top+b.height/2-gr.top,mx=(x1+x2)/2;d+='<path d="M'+x1+" "+y1+"C"+mx+" "+y1+" "+mx+" "+y2+" "+x2+" "+y2+'" fill="none" stroke="#2d2be0" stroke-width="2" opacity=".5"/>'}w.innerHTML=d}
+wires();addEventListener("resize",wires);addEventListener("load",wires);
+var hc={H:"#ff8a80",M:"#ffd84d",L:"#9ee6d2"},hr=[["High",["","GPS failure, Freight mismatch","Missing POD"],["M","H","H"]],["Med",["","Wrong vehicle data","Adoption issue"],["L","M","H"]],["Low",["","",""],["L","L","M"]]];
+var hh='<div class="h"></div><div class="h">Low</div><div class="h">Med</div><div class="h">High</div>';hr.forEach(function(r){hh+='<div class="h">Impact '+r[0]+'</div>';for(var c=0;c<3;c++)hh+='<div style="background:'+hc[r[2][c]]+'">'+r[1][c]+'</div>'});
+$("heat").innerHTML=hh+'<div class="h"></div><div class="h" style="grid-column:span 3;text-align:center">Probability</div>';
+$("goals").innerHTML=[["Tracking coverage",70,95],["On-time delivery",80,95],["Document accuracy",85,98],["Manual updates",100,20],["Closure delay",20,6]].map(function(x){return '<div class="lb" style="grid-template-columns:130px 1fr 80px"><span>'+x[0]+'</span><i style="background:#ffffff30"><b style="width:'+x[2]+'%;background:#ffd84d"></b></i><b>'+x[1]+" to "+x[2]+'%</b></div>'}).join("");
+var fvd=[["Alpha Freight",.8],["Bharat Carriers",3.2],["Citi Logistics",-.5],["Delta Roadways",4.6],["Eagle Transport",1.1]];
+$("fv").innerHTML=fvd.map(function(r){var w=Math.abs(r[1])/5*50;return '<div class="lb" style="grid-template-columns:110px 1fr 54px"><span>'+r[0]+'</span><i style="position:relative"><b style="position:absolute;top:0;left:'+(r[1]<0?50-w:50)+'%;width:'+w+'%;background:'+(r[1]<0?"#12b894":r[1]>3?"#ff5a4e":"#ffd84d")+'"></b><u style="position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--ink)"></u></i><b>'+(r[1]>0?"+":"")+r[1]+'%</b></div>'}).join("");
+var tw=[88,94,90,101,97,105,99,108,104,112,109,118],dl=[11,10,9,10,8,9,7,8,6,7,5,6];
+$("wk").innerHTML='<svg viewBox="0 0 420 190" width="100%" role="img" aria-label="Weekly trips rising from 88 to 118 while delayed trips fall from 11 to 6">'+tw.map(function(n,i){var x=14+i*33,h=n*1.15,hd=dl[i]*1.15;return '<rect x="'+x+'" y="'+(160-h)+'" width="24" height="'+(h-hd)+'" fill="#2d2be0"/><rect x="'+x+'" y="'+(160-hd)+'" width="24" height="'+hd+'" fill="#ff5a4e"/><text x="'+(x+3)+'" y="178" font-size="11" fill="var(--mute)">W'+(i+1)+'</text>'}).join("")+'</svg>';
+var SL=[document.querySelector(".hero")].concat([].slice.call(document.querySelectorAll("main section"))),si=0;
+SL.forEach(function(s){s.classList.add("sl")});
+var pc=document.createElement("div");pc.id="pc";pc.innerHTML='<button id="pp">Prev</button><span id="pn"></span><button id="pn2">Next</button><button id="px">Exit</button>';document.body.appendChild(pc);
+function go(n){si=Math.max(0,Math.min(SL.length-1,n));SL.forEach(function(s,i){s.classList.toggle("on",i==si)});document.body.classList.toggle("h0",si==0);$("pn").textContent=(si+1)+" / "+SL.length;scrollTo(0,0);wires()}
+function pres(on){document.body.classList.toggle("pres",on);if(on){go(0);var q=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(q&&q.catch)q.catch(function(){})}else{SL.forEach(function(s){s.classList.remove("on")});if(document.fullscreenElement)document.exitFullscreen()}}
+$("pm").onclick=function(e){e.preventDefault();pres(true)};$("px").onclick=function(){pres(false)};$("pp").onclick=function(){go(si-1)};$("pn2").onclick=function(){go(si+1)};
+addEventListener("keydown",function(e){if(!document.body.classList.contains("pres"))return;if(e.key=="ArrowRight"||e.key=="PageDown")go(si+1);if(e.key=="ArrowLeft"||e.key=="PageUp")go(si-1);if(e.key=="Escape")pres(false)});
+var RL=[["Transporter","owns","Vehicle","1 : many"],["Vehicle","performs","Trip","1 : many"],["Driver","drives","Trip","1 : many"],["Driver","gives","Consent","1 : many"],["Trip","logs","Tracking","1 : many"],["Trip","ends with","Delivery","1 : 0..1"],["Trip","costs","Freight","1 : 0..1"],["Freight","paid by","Payment","1 : many"]];
+$("er").innerHTML=RL.map(function(r){return '<div class="rl"><b>'+r[0]+'</b><span>— '+r[1]+' →<small>'+r[3]+'</small></span><b>'+r[2]+'</b></div>'}).join("");
+</script></body></html>
